@@ -2,9 +2,9 @@ name: Rust CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, master ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, master ]
 
 env:
   CARGO_TERM_COLOR: always
@@ -18,3 +18,9 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: Run workspace tests
         run: cargo test --workspace
+      - name: Run SOTA security and execution demos
+        run: |
+          cargo run -p seed-drivers --example 01_capability_taint_guard
+          cargo run -p seed-drivers --example 02_tristate_receipt_replay
+          cargo run -p seed-drivers --example 03_compiled_hotpath
+          cargo run -p seed-drivers --example 04_scoped_evidence_gate
