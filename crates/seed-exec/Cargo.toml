@@ -1,0 +1,11 @@
+[package]
+name = "seed-exec"
+description = "执行：地图（访问模式与取数链条推导）、执行器（按计划调用、日志进值平面、收集回执）。"
+edition.workspace = true
+version.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+seed-core = { path = "../seed-core" }
+seed-store = { path = "../seed-store" }
+serde_json = "1"

@@ -1,0 +1,19 @@
+[package]
+name = "seed-drivers"
+description = "真实驱动：SQLite（从开发者已有的参数化 SQL 里扫出访问模式）、本地文件夹（根目录之内只读）。"
+edition.workspace = true
+version.workspace = true
+# rusqlite 0.43 要求 Rust 1.89；只有这个 crate 需要，工作区其余 crate 保持 1.75。
+rust-version = "1.89"
+
+[dependencies]
+seed-core = { path = "../seed-core" }
+seed-exec = { path = "../seed-exec" }
+serde_json = "1"
+# 物理层租用成熟的嵌入式引擎，放在我们的合同后面（D36 依赖原则）。
+rusqlite = { version = "0.43", features = ["bundled", "column_metadata", "hooks", "limits"] }
+# SQL 解析：正向白名单，认不出就拒收（D48，评审 R5）。
+sqlparser = { version = "0.64", features = ["visitor"] }
+seed-store = { path = "../seed-store" }
+sha2 = "0.10"
+hex = "0.4"

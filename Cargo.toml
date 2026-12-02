@@ -1,0 +1,15 @@
+[workspace]
+members = [
+    "crates/seed-core",
+    "crates/seed-store",
+    "crates/seed-exec",
+    "crates/seed-drivers",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+rust-version = "1.75"
+license = "MIT"
+repository = "https://github.com/wimpama/seed-store-rs"

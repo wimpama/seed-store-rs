@@ -1,0 +1,10 @@
+[package]
+name = "seed-store"
+description = "身体：内容库、断言日志（唯一写入口、as-of、属性治理、决定）、可擦除的值平面。先做内存参照实现。"
+edition.workspace = true
+version.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+seed-core = { path = "../seed-core" }
+serde_json = "1"

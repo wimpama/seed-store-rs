@@ -1,0 +1,13 @@
+[package]
+name = "seed-core"
+description = "纯数据层：身份、内容、断言、合同、计划、结果与 Trace。不做 I/O。"
+edition.workspace = true
+version.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+hmac = "0.12"
+hex = "0.4"
